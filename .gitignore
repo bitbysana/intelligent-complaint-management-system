@@ -1,0 +1,16 @@
+.env
+venv/
+.venv/
+/media/
+/emails/
+/staticfiles/
+__pycache__/
+node_modules/
+
+*.log
+*.pyc
+*.sqlite3
+
+.idea/
+.vscode/
+.DS_Store
