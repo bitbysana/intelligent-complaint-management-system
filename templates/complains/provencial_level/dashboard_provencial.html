@@ -1,0 +1,41 @@
+{% extends "complains/layouts/app.html" %}
+
+<!-- prettier-ignore -->
+{% block title %}Dashboard{% endblock %}
+
+<!-- prettier-ignore -->
+{% block breadcrumbs %}
+{% include "complains/components/crumb.html" with label="Dashboard" %}
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block heading %}{{ provencial.get_province_display }}, {{ provencial.get_division_display }} division{% endblock %}
+
+<!-- prettier-ignore -->
+{% block content %}
+
+<!-- prettier-ignore -->
+{% include "complains/components/analytics.html" %}
+
+<div class="bg-white dark:bg-gray-800 shadow-sm rounded-xl relative mt-6">
+  <header class="px-5 py-4 flex items-center justify-between">
+    <h2 class="font-semibold text-gray-800 dark:text-gray-100">
+      District offices
+    </h2>
+  </header>
+
+  <!-- prettier-ignore -->
+  {% if districts %}
+  {% include "complains/components/area_table.html" with items=districts name_label="District" detail_url="complains:district_detail" %}
+  {% else %}
+  {% include "complains/components/empty.html" with title="No districts found" text="No district officer has registered for this province yet." %}
+  {% endif %}
+</div>
+
+<!-- prettier-ignore -->
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block scripts %}
+{% include "complains/components/chart_scripts.html" %}
+{% endblock %}

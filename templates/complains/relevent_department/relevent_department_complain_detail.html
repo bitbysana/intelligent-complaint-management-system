@@ -1,0 +1,75 @@
+{% extends "complains/layouts/app.html" %}
+
+<!-- prettier-ignore -->
+{% block title %}Complaint details{% endblock %}
+
+<!-- prettier-ignore -->
+{% block breadcrumbs %}
+{% url "complains:dashboard" as dashboard_url %}
+{% include "complains/components/crumb.html" with label="Dashboard" url=dashboard_url %}
+{% url "complains:relevent_department_complains" as relevent_department_complains_url %}
+{% include "complains/components/crumb.html" with label="Received complaints" url=relevent_department_complains_url %}
+{% include "complains/components/crumb.html" with label=complain.complain_id %}
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block heading %}{{ complain.complain_title }}{% endblock %}
+
+<!-- prettier-ignore -->
+{% block content %}
+
+<div class="grid grid-cols-12 gap-6">
+  <div class="col-span-full xl:col-span-8 space-y-6">
+    <!-- prettier-ignore -->
+    {% include "complains/components/complain_body.html" %}
+
+    <!-- prettier-ignore -->
+    {% if complain.response_title %}
+    {% include "complains/components/response_card.html" %}
+    {% endif %}
+
+    <!-- prettier-ignore -->
+    {% if complain.status != "solved" %}
+    <div class="bg-white dark:bg-gray-800 shadow-sm rounded-xl">
+      <header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+        <h2 class="font-semibold text-gray-800 dark:text-gray-100">
+          {% if complain.status == "responded" %}Update your response{% else %}Submit a response{% endif %}
+        </h2>
+      </header>
+
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="p-5 space-y-4">
+          {% for field in form %}
+          {% include "complains/components/field.html" %}
+          {% endfor %}
+        </div>
+
+        <div class="flex justify-end px-5 py-4 border-t border-gray-100 dark:border-gray-700/60">
+          {% include "complains/components/button.html" with label="Submit Response" %}
+        </div>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+
+  <aside class="col-span-full xl:col-span-4 bg-white dark:bg-gray-800 shadow-sm rounded-xl self-start">
+    <header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+      <h2 class="font-semibold text-gray-800 dark:text-gray-100">Details</h2>
+    </header>
+
+    <dl class="px-5 py-2 text-sm">
+      {% include "complains/components/detail_item.html" with label="ID" value=complain.complain_id %}
+      {% include "complains/components/detail_item.html" with label="From" value=complain.author.email %}
+      {% include "complains/components/detail_item.html" with label="Type" value=complain.get_complain_type_display %}
+      {% include "complains/components/detail_item.html" with label="Priority" value=complain.get_priority_display %}
+      {% include "complains/components/location_items.html" with place=complain %}
+      {% include "complains/components/detail_item.html" with label="Address" value=complain.address %}
+      {% include "complains/components/detail_item.html" with label="Submitted" value=complain.created_at|date:"M j, Y" %}
+    </dl>
+  </aside>
+</div>
+
+<!-- prettier-ignore -->
+{% endblock %}

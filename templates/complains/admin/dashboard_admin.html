@@ -1,0 +1,57 @@
+{% extends "complains/layouts/app.html" %}
+
+<!-- prettier-ignore -->
+{% block title %}Dashboard{% endblock %}
+
+<!-- prettier-ignore -->
+{% block breadcrumbs %}
+{% include "complains/components/crumb.html" with label="Dashboard" %}
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block heading %}Dashboard{% endblock %}
+
+<!-- prettier-ignore -->
+{% block actions %}
+{% url "admin:index" as index_action %}
+{% include "complains/components/button.html" with label="Django Admin" url=index_action variant="secondary" %}
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block content %}
+
+<!-- prettier-ignore -->
+{% include "complains/components/analytics.html" %}
+
+<div class="mt-8">
+  <!-- prettier-ignore -->
+  {% include "complains/components/list_toolbar.html" with placeholder="Search posts by title, ID or email…" %}
+</div>
+
+<div class="bg-white dark:bg-gray-800 shadow-sm rounded-xl relative ">
+  <header class="px-5 py-4 flex items-center justify-between">
+    <h2 class="font-semibold text-gray-800 dark:text-gray-100">
+      Posts <span class="text-gray-400 dark:text-gray-500 font-medium">{{ complains.paginator.count }}</span>
+    </h2>
+  </header>
+
+  <!-- prettier-ignore -->
+  {% if complains %}
+  {% include "complains/components/post_table.html" with detail_url="complains:post_detail" show_author=True %}
+  {% elif query or status %}
+  {% include "complains/components/empty.html" with title="Nothing matches your filters" text="Try another search or status." url=request.path label="Clear Filters" %}
+  {% else %}
+  {% include "complains/components/empty.html" with title="No posts published yet" text="Posts from users will appear here." %}
+  {% endif %}
+</div>
+
+<!-- prettier-ignore -->
+{% include "complains/components/pagination.html" %}
+
+<!-- prettier-ignore -->
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block scripts %}
+{% include "complains/components/chart_scripts.html" %}
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "complains/layouts/app.html" %}
+
+<!-- prettier-ignore -->
+{% block title %}Department details{% endblock %}
+
+<!-- prettier-ignore -->
+{% block breadcrumbs %}
+{% url "complains:dashboard" as dashboard_url %}
+{% include "complains/components/crumb.html" with label="Dashboard" url=dashboard_url %}
+{% include "complains/components/crumb.html" with label=department.get_department_name_display %}
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block heading %}{{ department.get_department_name_display }}{% endblock %}
+
+<!-- prettier-ignore -->
+{% block content %}
+
+<div class="bg-white dark:bg-gray-800 shadow-sm rounded-xl relative mb-6">
+  <header class="px-5 py-4 flex items-center justify-between">
+    <h2 class="font-semibold text-gray-800 dark:text-gray-100">
+      Department information
+    </h2>
+  </header>
+
+  <!-- prettier-ignore -->
+  <dl class="px-5 pb-2 text-sm">
+    {% include "complains/components/detail_item.html" with label="Department" value=department.get_department_name_display %}
+    {% include "complains/components/detail_item.html" with label="Category" value=department.get_department_type_display %}
+    {% include "complains/components/location_items.html" with place=department %}
+  </dl>
+</div>
+
+<!-- prettier-ignore -->
+{% include "complains/components/analytics.html" %}
+
+<!-- prettier-ignore -->
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block scripts %}
+{% include "complains/components/chart_scripts.html" %}
+{% endblock %}
