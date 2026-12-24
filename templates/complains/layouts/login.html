@@ -1,0 +1,42 @@
+{% extends "complains/layouts/auth.html" %}
+
+<!-- prettier-ignore -->
+{% block title %}{{ role.label }} login{% endblock %}
+
+<!-- prettier-ignore -->
+{% block heading %}Welcome back!{% endblock %}
+
+<!-- prettier-ignore -->
+{% block content %}
+
+<form method="post">
+  {% csrf_token %}
+
+  <div class="space-y-4">
+    {% for field in form %}
+    {% include "complains/components/field.html" %}
+    {% endfor %}
+  </div>
+
+  <div class="flex items-center justify-end mt-6">
+    {% include "complains/components/button.html" with label="Sign In" %}
+  </div>
+</form>
+
+<div class="mt-6 border-t border-gray-100 pt-5 dark:border-gray-700/60 text-sm">
+  {% if role.signup %}
+  <p class="mb-5">
+    Don't have an account?
+    <a
+      class="font-medium text-violet-500 hover:text-violet-600 dark:hover:text-violet-400"
+      href="{% url role.signup %}"
+      >Sign Up</a
+    >
+  </p>
+  {% endif %}
+
+  {% include "complains/components/role_links.html" %}
+</div>
+
+<!-- prettier-ignore -->
+{% endblock %}

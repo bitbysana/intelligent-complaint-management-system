@@ -1,0 +1,40 @@
+<div class="relative overflow-x-auto">
+  <table class="table-auto w-full dark:text-gray-300">
+    <thead
+      class="text-xs font-semibold uppercase text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-900/20 border-t border-b border-gray-100 dark:border-gray-700/60"
+    >
+      <tr>
+        {% include "complains/components/table_head.html" with label="Post" %}
+        {% if show_author %}
+        {% include "complains/components/table_head.html" with label="From" %}
+        {% endif %}
+        {% include "complains/components/table_head.html" with label="Location" %}
+        {% include "complains/components/table_head.html" with label="Published" %}
+      </tr>
+    </thead>
+
+    <tbody class="text-sm divide-y divide-gray-100 dark:divide-gray-700/60">
+      {% for post in complains %}
+      <tr>
+        <td class="px-2 first:pl-5 last:pr-5 py-3">
+          <a
+            class="block max-w-64 truncate font-medium text-gray-800 dark:text-gray-100 hover:text-violet-500 dark:hover:text-violet-500"
+            href="{% url detail_url post.post_id %}"
+            >{{ post.complain_title }}</a
+          >
+          <span class="text-xs text-gray-500 dark:text-gray-400">{{ post.post_id }}</span>
+        </td>
+        {% if show_author %}
+        <td class="px-2 first:pl-5 last:pr-5 py-3 whitespace-nowrap">{{ post.author.email }}</td>
+        {% endif %}
+        <td class="px-2 first:pl-5 last:pr-5 py-3 whitespace-nowrap">
+          {{ post.get_district_display }}, {{ post.get_province_display }}
+        </td>
+        <td class="px-2 first:pl-5 last:pr-5 py-3 whitespace-nowrap">
+          {{ post.created_at|date:"M j, Y" }}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

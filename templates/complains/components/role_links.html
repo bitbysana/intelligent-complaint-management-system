@@ -1,0 +1,15 @@
+{% url "complains:login_user" as user_url %}
+{% url "complains:login_relevent_department" as department_url %}
+{% url "complains:login_district" as district_url %}
+{% url "complains:login_provencial" as provencial_url %}
+{% url "complains:login_admin" as admin_url %}
+
+<div class="text-xs font-semibold uppercase text-gray-400 dark:text-gray-500 mb-2">Sign in as</div>
+
+<ul class="flex flex-wrap -m-1">
+  {% include "complains/components/role_link.html" with label="User" url=user_url %}
+  {% include "complains/components/role_link.html" with label="Department" url=department_url %}
+  {% include "complains/components/role_link.html" with label="District" url=district_url %}
+  {% include "complains/components/role_link.html" with label="Provincial" url=provencial_url %}
+  {% include "complains/components/role_link.html" with label="Admin" url=admin_url %}
+</ul>

@@ -1,0 +1,6 @@
+{% include "complains/components/detail_item.html" with label="Country" value=place.get_country_display %}
+{% include "complains/components/detail_item.html" with label="Province" value=place.get_province_display %}
+{% include "complains/components/detail_item.html" with label="Division" value=place.get_division_display %}
+{% if place.district %}
+{% include "complains/components/detail_item.html" with label="District" value=place.get_district_display %}
+{% endif %}

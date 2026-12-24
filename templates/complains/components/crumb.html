@@ -1,0 +1,13 @@
+<li
+  class="after:content-['/'] last:after:hidden after:text-gray-400 dark:after:text-gray-600 after:px-2"
+>
+  {% if url %}
+  <a
+    class="text-gray-500 dark:text-gray-400 hover:text-violet-500 dark:hover:text-violet-500"
+    href="{{ url }}"
+    >{{ label }}</a
+  >
+  {% else %}
+  <span class="text-gray-800 dark:text-gray-100" aria-current="page">{{ label }}</span>
+  {% endif %}
+</li>

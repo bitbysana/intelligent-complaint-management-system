@@ -1,0 +1,4 @@
+<span
+  class="inline-flex rounded-full px-2.5 py-0.5 text-sm text-center font-medium {% if complain.priority == 'high' %}bg-red-500/20 text-red-700{% elif complain.priority == 'medium' %}bg-yellow-500/20 text-yellow-700{% else %}bg-sky-500/20 text-sky-700{% endif %}"
+  >{{ complain.get_priority_display }}</span
+>

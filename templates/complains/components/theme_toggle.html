@@ -1,0 +1,11 @@
+<div>
+  <input type="checkbox" id="light-switch" class="light-switch sr-only peer" />
+  <label
+    class="flex items-center justify-center cursor-pointer w-8 h-8 hover:bg-gray-100 lg:hover:bg-gray-200 dark:hover:bg-gray-700/50 dark:lg:hover:bg-gray-800 rounded-full text-gray-500/80 dark:text-gray-400/80 peer-focus-visible:outline-2 peer-focus-visible:outline-violet-500"
+    for="light-switch"
+  >
+    <span class="dark:hidden">{% include "complains/components/icons/sun.html" %}</span>
+    <span class="hidden dark:block">{% include "complains/components/icons/moon.html" %}</span>
+    <span class="sr-only">Switch to light / dark version</span>
+  </label>
+</div>

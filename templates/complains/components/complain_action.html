@@ -1,0 +1,23 @@
+{% if complain.status == "responded" %}
+<form method="post" action="{% url 'complains:agree_response' complain.complain_id %}">
+  {% csrf_token %}
+  <button
+    class="font-medium text-violet-500 hover:text-violet-600 dark:hover:text-violet-400 cursor-pointer"
+    type="submit"
+  >
+    Agree to Response
+  </button>
+</form>
+{% elif complain.status == "awaiting" %}
+<a
+  class="font-medium text-violet-500 hover:text-violet-600 dark:hover:text-violet-400"
+  href="{% url 'complains:select_complain_department' complain.complain_id %}"
+  >Choose Department</a
+>
+{% else %}
+<a
+  class="font-medium text-violet-500 hover:text-violet-600 dark:hover:text-violet-400"
+  href="{% url 'complains:user_complain_detail' complain.complain_id %}"
+  >View</a
+>
+{% endif %}

@@ -1,0 +1,60 @@
+<div class="relative overflow-x-auto">
+  <table class="table-auto w-full dark:text-gray-300">
+    <thead
+      class="text-xs font-semibold uppercase text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-900/20 border-t border-b border-gray-100 dark:border-gray-700/60"
+    >
+      <tr>
+        {% include "complains/components/table_head.html" with label="Complaint" %}
+        {% if show_author %}
+        {% include "complains/components/table_head.html" with label="From" %}
+        {% else %}
+        {% include "complains/components/table_head.html" with label="Department" %}
+        {% endif %}
+        {% include "complains/components/table_head.html" with label="Priority" %}
+        {% include "complains/components/table_head.html" with label="Status" %}
+        {% include "complains/components/table_head.html" with label="Submitted" %}
+        {% if show_actions %}
+        {% include "complains/components/table_head.html" with label="Action" %}
+        {% endif %}
+      </tr>
+    </thead>
+
+    <tbody class="text-sm divide-y divide-gray-100 dark:divide-gray-700/60">
+      {% for complain in complains %}
+      <tr>
+        <td class="px-2 first:pl-5 last:pr-5 py-3">
+          <a
+            class="block max-w-64 truncate font-medium text-gray-800 dark:text-gray-100 hover:text-violet-500 dark:hover:text-violet-500"
+            href="{% url detail_url complain.complain_id %}"
+            >{{ complain.complain_title }}</a
+          >
+          <span class="text-xs text-gray-500 dark:text-gray-400">
+            {{ complain.complain_id }}, {{ complain.get_complain_type_display }}
+          </span>
+        </td>
+        <td class="px-2 first:pl-5 last:pr-5 py-3 whitespace-nowrap">
+          {% if show_author %}
+          {{ complain.author.email }}
+          {% else %}
+          {{ complain.relevant_department.get_department_name_display|default:"Not chosen" }}
+          {% endif %}
+        </td>
+        <td class="px-2 first:pl-5 last:pr-5 py-3 whitespace-nowrap">
+          {% include "complains/components/priority_badge.html" %}
+        </td>
+        <td class="px-2 first:pl-5 last:pr-5 py-3 whitespace-nowrap">
+          {% include "complains/components/status_badge.html" with status=complain.status %}
+        </td>
+        <td class="px-2 first:pl-5 last:pr-5 py-3 whitespace-nowrap">
+          {{ complain.created_at|date:"M j, Y" }}
+        </td>
+        {% if show_actions %}
+        <td class="px-2 first:pl-5 last:pr-5 py-3 whitespace-nowrap">
+          {% include "complains/components/complain_action.html" %}
+        </td>
+        {% endif %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

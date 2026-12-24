@@ -1,0 +1,25 @@
+<div class="px-4 pt-12 pb-8">
+  <div class="mx-auto w-full max-w-md">
+    <div class="relative">
+      <div
+        class="absolute left-0 top-1/2 -mt-px w-full h-0.5 bg-gray-200 dark:bg-gray-700/60"
+        aria-hidden="true"
+      ></div>
+
+      <ul class="relative flex justify-between w-full" aria-label="Step {{ step }} of 2">
+        <li>
+          <span
+            class="flex items-center justify-center w-6 h-6 rounded-full text-xs font-semibold bg-violet-500 text-white"
+            >1</span
+          >
+        </li>
+        <li>
+          <span
+            class="flex items-center justify-center w-6 h-6 rounded-full text-xs font-semibold {% if step == 2 %}bg-violet-500 text-white{% else %}bg-white dark:bg-gray-900 text-gray-500 dark:text-gray-400{% endif %}"
+            >2</span
+          >
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

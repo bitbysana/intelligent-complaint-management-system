@@ -1,0 +1,70 @@
+<div class="grid grid-cols-12 gap-6">
+  {% with counts=analytics.counts %}
+  {% include "complains/components/stat_card.html" with label="Complaints" value=counts.total %}
+  {% include "complains/components/stat_card.html" with label="Open" value=analytics.open %}
+  {% include "complains/components/stat_card.html" with label="Awaiting confirmation" value=counts.responded %}
+  {% include "complains/components/stat_card.html" with label="Solved" value=counts.solved rate=analytics.solved_rate %}
+
+  {% if counts.total %}
+  <div
+    class="flex flex-col col-span-full xl:col-span-8 bg-white dark:bg-gray-800 shadow-sm rounded-xl"
+  >
+    <header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+      <h2 class="font-semibold text-gray-800 dark:text-gray-100">Received and solved</h2>
+      <p class="text-xs mt-1">
+        Complaints by the month they were received, and how many of them are solved now
+      </p>
+    </header>
+
+    <ul class="flex flex-wrap gap-4 px-5 pt-4">
+      {% include "complains/components/legend_item.html" with label="Received" color="border-violet-500" %}
+      {% include "complains/components/legend_item.html" with label="Solved" color="border-green-500" %}
+    </ul>
+
+    <div class="relative h-64 px-3 py-3">
+      <canvas data-chart="trend" role="img" aria-label="Complaints received and solved by month"></canvas>
+    </div>
+  </div>
+
+  <div
+    class="flex flex-col col-span-full xl:col-span-4 bg-white dark:bg-gray-800 shadow-sm rounded-xl"
+  >
+    <header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+      <h2 class="font-semibold text-gray-800 dark:text-gray-100">Status</h2>
+    </header>
+
+    <div class="grow flex flex-col justify-center">
+      <div class="relative h-44 mt-5">
+        <canvas data-chart="status" role="img" aria-label="Complaints by status"></canvas>
+      </div>
+
+      <ul class="flex flex-wrap justify-center gap-x-4 gap-y-2 px-5 py-5">
+        {% include "complains/components/legend_item.html" with label="Awaiting department" value=counts.awaiting color="border-gray-400" %}
+        {% include "complains/components/legend_item.html" with label="Pending" value=counts.pending color="border-yellow-500" %}
+        {% include "complains/components/legend_item.html" with label="Responded" value=counts.responded color="border-sky-500" %}
+        {% include "complains/components/legend_item.html" with label="Solved" value=counts.solved color="border-green-500" %}
+      </ul>
+    </div>
+  </div>
+
+  {% for item in analytics.breakdowns %}
+  <div
+    class="flex flex-col col-span-full {% if analytics.breakdowns|length == 3 %}xl:col-span-4{% else %}xl:col-span-6{% endif %} bg-white dark:bg-gray-800 shadow-sm rounded-xl"
+  >
+    <header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+      <h2 class="font-semibold text-gray-800 dark:text-gray-100">{{ item.title }}</h2>
+    </header>
+
+    <ul class="flex flex-wrap gap-4 px-5 pt-4">
+      {% include "complains/components/legend_item.html" with label="Received" color="border-violet-500" %}
+      {% include "complains/components/legend_item.html" with label="Solved" color="border-green-500" %}
+    </ul>
+
+    <div class="relative h-56 px-3 py-3">
+      <canvas data-chart="{{ item.name }}" role="img" aria-label="Complaints {{ item.title|lower }}"></canvas>
+    </div>
+  </div>
+  {% endfor %}
+  {% endif %}
+  {% endwith %}
+</div>

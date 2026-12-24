@@ -1,0 +1,208 @@
+{% load static %}
+
+<!-- prettier-ignore -->
+{% load sass_tags %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Intelligent Complaint Management System{% endblock %}</title>
+
+    <link rel="icon" href="{% static 'assets/img/favicon.svg' %}" type="image/svg+xml" />
+    <link rel="alternate icon" href="{% static 'assets/img/favicon.ico' %}" />
+
+    <link rel="stylesheet" href="{% sass_src 'assets/css/style.scss' %}" />
+    <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}" />
+    <link rel="stylesheet" href="{% sass_src 'assets/css/theme.scss' %}" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+  </head>
+  <body>
+    <header id="header">
+      <div class="container">
+        <div class="n-navbar">
+          <div id="logo">
+            <a href="{% url 'home' %}" class="logow">
+              <img
+                src="{% static 'assets/img/logo-dark.svg' %}"
+                alt="Intelligent Complaint Management System"
+                id="logoimage"
+                data-top="{% static 'assets/img/logo-dark.svg' %}"
+                data-scrolled="{% static 'assets/img/logo-light.svg' %}"
+              />
+            </a>
+          </div>
+
+          <ul class="n-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#departments">Departments</a></li>
+            <li><a href="#insights">Insights</a></li>
+            <li><a href="#help">Help</a></li>
+          </ul>
+
+          <div class="lo-t">
+            <button type="button" class="toogle-btn" id="t-b-n" aria-label="Toggle menu">
+              <i class="bi bi-list"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="n-m-menu" id="mobileMenu">
+        <div id="mobilelogo">
+          <div class="container">
+            <div id="mlogo">
+              <img
+                src="{% static 'assets/img/logo-light.svg' %}"
+                alt="Intelligent Complaint Management System"
+                id="mobilelogoimage"
+              />
+            </div>
+          </div>
+        </div>
+
+        <ul class="ul-links-a">
+          <li><a href="#about">About ICMS</a></li>
+          <li><a href="#departments">Departments</a></li>
+          <li><a href="#monitoring">Monitoring</a></li>
+          <li><a href="#insights">Insights</a></li>
+          <li><a href="{% url 'complains:login_user' %}">Login</a></li>
+        </ul>
+
+        <a href="#help" class="n-btn">Get in touch</a>
+      </div>
+
+      <div class="p-bar">
+        <div class="filled"></div>
+      </div>
+    </header>
+
+    <!-- prettier-ignore -->
+    {% block content %}{% endblock %}
+
+    <footer id="footer">
+      <div class="footer-top">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-6 fbbt order1">
+              <p>Intelligent Complaint Management System</p>
+            </div>
+
+            <div class="col-md-6 fbt order2">
+              <a href="#top" class="text-decoration-none">
+                <div class="btp">
+                  <i class="bi bi-arrow-up-short"></i>
+                  <p>Back To Top</p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-3 col-sm-6 footer-contact">
+              <p>User</p>
+
+              <div class="footer-links-margin">
+                <a href="{% url 'complains:signup_user' %}" class="links">Signup</a>
+              </div>
+
+              <div class="footer-links-margin">
+                <a href="{% url 'complains:login_user' %}" class="links">Login</a>
+              </div>
+
+              <div class="footer-links-margin">
+                <a href="{% url 'complains:dashboard_user' %}" class="links">Dashboard</a>
+              </div>
+
+              <div class="footer-links-margin">
+                <a href="{% url 'complains:create_complain_step1' %}" class="links">New Complaint</a>
+              </div>
+
+              <div class="footer-links-margin">
+                <a href="{% url 'complains:create_post' %}" class="links">New Post</a>
+              </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6 footer-contact">
+              <p>Department</p>
+
+              <div class="footer-links-margin">
+                <a href="{% url 'complains:signup_relevent_department' %}" class="links">Signup</a>
+              </div>
+
+              <div class="footer-links-margin">
+                <a href="{% url 'complains:login_relevent_department' %}" class="links">Login</a>
+              </div>
+
+              <div class="footer-links-margin">
+                <a href="{% url 'complains:dashboard' %}" class="links">Dashboard</a>
+              </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6 footer-contact">
+              <p>District Officer</p>
+
+              <div class="footer-links-margin">
+                <a href="{% url 'complains:signup_district' %}" class="links">Signup</a>
+              </div>
+
+              <div class="footer-links-margin">
+                <a href="{% url 'complains:login_district' %}" class="links">Login</a>
+              </div>
+
+              <div class="footer-links-margin">
+                <a href="{% url 'complains:dashboard' %}" class="links">Dashboard</a>
+              </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6 footer-contact">
+              <p>Provincial Officer</p>
+
+              <div class="footer-links-margin">
+                <a href="{% url 'complains:signup_provencial' %}" class="links">Signup</a>
+              </div>
+
+              <div class="footer-links-margin">
+                <a href="{% url 'complains:login_provencial' %}" class="links">Login</a>
+              </div>
+
+              <div class="footer-links-margin">
+                <a href="{% url 'complains:dashboard' %}" class="links">Dashboard</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container footer-bootom-con">
+          <div class="links-container">
+            <a href="#about" class="links">About</a>
+            <a href="#monitoring" class="links">Monitoring</a>
+            <a href="#help" class="links">Help</a>
+          </div>
+          <p>&copy; {% now "Y" %} ICMS</p>
+        </div>
+
+        <div class="container footer-bootom-con2">
+          <div class="links-container2">
+            <a href="#about" class="links">About</a>
+            <a href="#monitoring" class="links">Monitoring</a>
+            <a href="#help" class="links">Help</a>
+            <p>&copy; {% now "Y" %} ICMS</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="{% static 'assets/js/header.js' %}"></script>
+    <script src="{% static 'assets/js/carousel.js' %}"></script>
+  </body>
+</html>

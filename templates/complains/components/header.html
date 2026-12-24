@@ -1,0 +1,38 @@
+<header
+  class="sticky top-0 before:absolute before:inset-0 before:backdrop-blur-md before:bg-white/90 dark:before:bg-gray-800/90 lg:before:bg-gray-100/90 dark:lg:before:bg-gray-900/90 before:-z-10 max-lg:shadow-xs z-30"
+>
+  <div class="px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <div class="flex items-center">
+        <button
+          class="text-gray-500 hover:text-gray-600 dark:hover:text-gray-400 lg:hidden mr-4"
+          type="button"
+          @click.stop="sidebarOpen = !sidebarOpen"
+          aria-controls="sidebar"
+          :aria-expanded="sidebarOpen"
+        >
+          <span class="sr-only">Open sidebar</span>
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+            <rect x="4" y="5" width="16" height="2" />
+            <rect x="4" y="11" width="16" height="2" />
+            <rect x="4" y="17" width="16" height="2" />
+          </svg>
+        </button>
+
+        <span class="hidden sm:block text-sm font-semibold text-gray-600 dark:text-gray-300">
+          Intelligent Complaint Management System
+        </span>
+      </div>
+
+      <div class="flex items-center space-x-3">
+        <!-- prettier-ignore -->
+        {% include "complains/components/theme_toggle.html" %}
+
+        <hr class="w-px h-6 bg-gray-200 dark:bg-gray-700/60 border-none" />
+
+        <!-- prettier-ignore -->
+        {% include "complains/components/user_menu.html" %}
+      </div>
+    </div>
+  </div>
+</header>

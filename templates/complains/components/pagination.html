@@ -1,0 +1,27 @@
+{% if complains.paginator.num_pages > 1 %}
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mt-8">
+  <nav class="mb-4 sm:mb-0 sm:order-1" aria-label="Pagination">
+    <ul class="flex justify-center">
+      {% if complains.has_previous %}
+      {% include "complains/components/page_link.html" with label="<- Previous" number=complains.previous_page_number %}
+      {% else %}
+      {% include "complains/components/page_link.html" with label="<- Previous" %}
+      {% endif %}
+
+      {% if complains.has_next %}
+      {% include "complains/components/page_link.html" with label="Next ->" number=complains.next_page_number %}
+      {% else %}
+      {% include "complains/components/page_link.html" with label="Next ->" %}
+      {% endif %}
+    </ul>
+  </nav>
+
+  <div class="text-sm text-gray-500 text-center sm:text-left">
+    Showing
+    <span class="font-medium text-gray-600 dark:text-gray-300">{{ complains.start_index }}</span>
+    to <span class="font-medium text-gray-600 dark:text-gray-300">{{ complains.end_index }}</span> of
+    <span class="font-medium text-gray-600 dark:text-gray-300">{{ complains.paginator.count }}</span>
+    results
+  </div>
+</div>
+{% endif %}

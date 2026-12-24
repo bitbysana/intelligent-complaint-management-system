@@ -1,0 +1,25 @@
+<div class="bg-white dark:bg-gray-800 shadow-sm rounded-xl">
+  <header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+    <h2 class="font-semibold text-gray-800 dark:text-gray-100">Department response</h2>
+    <p class="text-xs mt-1">{{ complain.response_at|date:"M j, Y" }}</p>
+  </header>
+
+  <div class="p-5">
+    <p class="break-words">{{ complain.response_title }}</p>
+
+    {% if complain.response_picture %}
+    <img
+      class="w-full max-h-[32rem] object-contain rounded-lg bg-gray-50 dark:bg-gray-900/20 mt-5"
+      src="{{ complain.response_picture.url }}"
+      alt="Image attached to the response"
+    />
+    {% endif %}
+
+    {% if can_agree and complain.status == "responded" %}
+    <form class="mt-5" method="post" action="{% url 'complains:agree_response' complain.complain_id %}">
+      {% csrf_token %}
+      {% include "complains/components/button.html" with label="Agree to Response" %}
+    </form>
+    {% endif %}
+  </div>
+</div>

@@ -1,0 +1,50 @@
+<div class="relative overflow-x-auto">
+  <table class="table-auto w-full dark:text-gray-300">
+    <thead
+      class="text-xs font-semibold uppercase text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-900/20 border-t border-b border-gray-100 dark:border-gray-700/60"
+    >
+      <tr>
+        {% include "complains/components/table_head.html" with label=name_label %}
+        {% include "complains/components/table_head.html" with label="Received" %}
+        {% include "complains/components/table_head.html" with label="Solved" %}
+        {% include "complains/components/table_head.html" with label="Solved rate" %}
+      </tr>
+    </thead>
+
+    <tbody class="text-sm divide-y divide-gray-100 dark:divide-gray-700/60">
+      {% for item in items %}
+      <tr>
+        <td class="px-2 first:pl-5 last:pr-5 py-3 whitespace-nowrap">
+          {% if detail_url %}
+          <a
+            class="font-medium text-gray-800 dark:text-gray-100 hover:text-violet-500 dark:hover:text-violet-500"
+            href="{% url detail_url item.id %}"
+            >{% firstof item.get_department_name_display item.get_district_display %}</a
+          >
+          {% else %}
+          <span class="font-medium text-gray-800 dark:text-gray-100">
+            {% firstof item.get_department_name_display item.get_district_display %}
+          </span>
+          {% endif %}
+          <div class="text-xs text-gray-500 dark:text-gray-400">
+            {% firstof item.get_department_type_display item.get_head_rank_display %}
+          </div>
+        </td>
+        <td class="px-2 first:pl-5 last:pr-5 py-3">{{ item.received }}</td>
+        <td class="px-2 first:pl-5 last:pr-5 py-3">{{ item.solved }}</td>
+        <td class="px-2 first:pl-5 last:pr-5 py-3">
+          <div class="flex items-center gap-3 min-w-40">
+            <div class="relative w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-full">
+              <div
+                class="absolute inset-y-0 left-0 bg-green-400 rounded-full"
+                style="width: {{ item.solved_rate }}%"
+              ></div>
+            </div>
+            <span class="w-10 text-right">{{ item.solved_rate }}%</span>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

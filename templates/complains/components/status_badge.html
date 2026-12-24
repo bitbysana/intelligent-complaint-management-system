@@ -1,0 +1,4 @@
+<span
+  class="inline-flex rounded-full px-2.5 py-0.5 text-sm text-center font-medium whitespace-nowrap {% if status == 'solved' %}bg-green-500/20 text-green-700{% elif status == 'responded' %}bg-sky-500/20 text-sky-700{% elif status == 'pending' %}bg-yellow-500/20 text-yellow-700{% else %}bg-gray-400/20 text-gray-500 dark:text-gray-400{% endif %}"
+  >{{ status.label }}</span
+>

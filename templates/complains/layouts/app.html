@@ -1,0 +1,64 @@
+{% extends "complains/layouts/base.html" %}
+
+<!-- prettier-ignore -->
+{% load static %}
+
+<!-- prettier-ignore -->
+{% block body %}
+
+<body
+  class="font-inter antialiased bg-gray-100 dark:bg-gray-900 text-gray-600 dark:text-gray-400"
+  :class="{ 'sidebar-expanded': sidebarExpanded }"
+  x-data="{ sidebarOpen: false, sidebarExpanded: localStorage.getItem('sidebar-expanded') !== 'false' }"
+  x-init="$watch('sidebarExpanded', value => localStorage.setItem('sidebar-expanded', value))"
+>
+  <script src="{% static 'assets/js/sidebar.js' %}"></script>
+
+  <div class="flex h-[100dvh] overflow-hidden">
+    <!-- prettier-ignore -->
+    {% include "complains/components/sidebar.html" %}
+
+    <div class="relative flex flex-col flex-1 overflow-y-auto overflow-x-hidden">
+      <!-- prettier-ignore -->
+      {% include "complains/components/header.html" %}
+
+      <main class="grow">
+        <div class="px-4 sm:px-6 lg:px-8 py-8 w-full max-w-[96rem] mx-auto">
+          <nav class="mb-3" aria-label="Breadcrumb">
+            <ul class="inline-flex flex-wrap text-sm font-medium">
+              <!-- prettier-ignore -->
+              {% block breadcrumbs %}{% endblock %}
+            </ul>
+          </nav>
+
+          <div class="sm:flex sm:justify-between sm:items-center mb-8">
+            <div class="mb-4 sm:mb-0">
+              <h1 class="text-2xl md:text-3xl text-gray-800 dark:text-gray-100 font-bold">
+                {% block heading %}{% endblock %}
+              </h1>
+            </div>
+
+            <div class="grid grid-flow-col sm:auto-cols-max justify-start sm:justify-end gap-2">
+              <!-- prettier-ignore -->
+              {% block actions %}{% endblock %}
+            </div>
+          </div>
+
+          <!-- prettier-ignore -->
+          {% include "complains/components/messages.html" %}
+
+          <!-- prettier-ignore -->
+          {% block content %}{% endblock %}
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="{% static 'assets/js/vendors/alpinejs.min.js' %}" defer></script>
+
+  <!-- prettier-ignore -->
+  {% block scripts %}{% endblock %}
+</body>
+
+<!-- prettier-ignore -->
+{% endblock %}

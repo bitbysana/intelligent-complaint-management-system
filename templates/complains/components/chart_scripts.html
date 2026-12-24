@@ -1,0 +1,7 @@
+{% load static %}
+
+{% if analytics.counts.total %}
+{{ analytics.charts|json_script:"analytics-data" }}
+<script src="{% static 'assets/js/vendors/chart.js' %}"></script>
+<script src="{% static 'assets/js/charts.js' %}"></script>
+{% endif %}

@@ -1,0 +1,56 @@
+{% extends "complains/layouts/base.html" %}
+
+<!-- prettier-ignore -->
+{% load static %}
+
+<!-- prettier-ignore -->
+{% block body %}
+
+<body class="font-inter antialiased bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400">
+  <main class="bg-white dark:bg-gray-900">
+    <div class="relative md:flex">
+      <div class="w-full md:w-1/2">
+        <div class="flex h-full min-h-[100dvh] flex-col after:flex-1">
+          <div class="flex-1">
+            <div class="flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
+              <!-- prettier-ignore -->
+              {% include "complains/components/logo.html" %}
+              {% include "complains/components/theme_toggle.html" %}
+            </div>
+
+            <!-- prettier-ignore -->
+            {% block stepper %}{% endblock %}
+          </div>
+
+          <div class="mx-auto w-full {% block width %}max-w-sm{% endblock %} px-4 py-8">
+            <h1 class="mb-2 text-3xl font-bold text-gray-800 dark:text-gray-100">
+              {% block heading %}{% endblock %}
+            </h1>
+            <p class="mb-6 text-sm">{% block intro %}{% endblock %}</p>
+
+            <!-- prettier-ignore -->
+            {% include "complains/components/messages.html" %}
+
+            <!-- prettier-ignore -->
+            {% block content %}{% endblock %}
+          </div>
+        </div>
+      </div>
+
+      <div class="absolute top-0 right-0 bottom-0 hidden md:block md:w-1/2" aria-hidden="true">
+        <img
+          class="h-full w-full object-cover object-center"
+          src="{% block image %}{% static 'assets/img/3.jpg' %}{% endblock %}"
+          width="760"
+          height="1024"
+          alt=""
+        />
+      </div>
+    </div>
+  </main>
+
+  <script src="{% static 'assets/js/vendors/alpinejs.min.js' %}" defer></script>
+</body>
+
+<!-- prettier-ignore -->
+{% endblock %}

@@ -1,0 +1,37 @@
+<div class="sm:flex sm:justify-between sm:items-center gap-4 mb-5">
+  <ul class="flex flex-wrap -m-1 mb-4 sm:mb-0">
+    {% for value, label, count in tabs %}
+    <li class="m-1">
+      <a
+        class="inline-flex items-center justify-center text-sm font-medium leading-5 rounded-full px-3 py-1 border shadow-xs transition {% if value == status %}border-transparent bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-800{% else %}border-gray-200 dark:border-gray-700/60 hover:border-gray-300 dark:hover:border-gray-600 bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400{% endif %}"
+        href="?status={{ value }}&amp;q={{ query|urlencode }}"
+        {% if value == status %}aria-current="true"{% endif %}
+      >
+        {{ label }}
+        <span class="ml-1 opacity-60">{{ count }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+
+  <form class="relative" method="get" role="search">
+    {% if status %}
+    <input type="hidden" name="status" value="{{ status }}" />
+    {% endif %}
+
+    <label class="sr-only" for="list-search">Search</label>
+    <input
+      id="list-search"
+      class="form-input w-full sm:w-72 pl-9 bg-white dark:bg-gray-800"
+      type="search"
+      name="q"
+      value="{{ query }}"
+      placeholder="{{ placeholder }}"
+    />
+    <span
+      class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 pointer-events-none"
+    >
+      {% include "complains/components/icons/search.html" %}
+    </span>
+  </form>
+</div>
