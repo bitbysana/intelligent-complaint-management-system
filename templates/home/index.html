@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+<!-- prettier-ignore -->
+{% load static %}
+
+<!-- prettier-ignore -->
+{% block content %}
+
+<div class="carousel-container">
+  <div class="carousel-slides">
+    <div class="carousel-slide" data-slide="1">
+      <section class="video-whole">
+        <div class="video-intro">
+          <div class="container">
+            <div class="video-container">
+              <video autoplay muted loop playsinline class="background-video" preload="auto">
+                <source
+                  src="{% static 'assets/img/vid-in.webm' %}"
+                  type="video/webm"
+                />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            <div class="row">
+              <div class="col-md-12 video-text">
+                <h1>
+                  Modern <br />
+                  Governance <br />
+                  Redefined
+                </h1>
+                <p>
+                  ICMS elevates monitoring with technology, clarity, and
+                  precision.
+                </p>
+                <a
+                  href="#help"
+                  class="button-dark-bg text-decoration-none"
+                >
+                  GET IN TOUCH
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="carousel-slide" data-slide="2">
+      <section class="video-whole">
+        <div class="video-intro">
+          <div class="container">
+            <div class="video-container">
+              <video
+                autoplay
+                muted
+                loop
+                playsinline
+                class="background-video"
+                preload="auto"
+              >
+                <source
+                  src="{% static 'assets/img/globe.mp4' %}"
+                  type="video/mp4"
+                />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            <div class="row">
+              <div class="col-md-12 video-text">
+                <h1>
+                  Sustainability <br />
+                  Through <br />
+                  Intelligence
+                </h1>
+                <p>
+                  A unified system protecting communities, resources, and the
+                  environment.
+                </p>
+                <a
+                  href="#help"
+                  class="button-dark-bg text-decoration-none"
+                >
+                  GET IN TOUCH
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <button class="arrow-prev" title="Previous">
+    <i class="bi bi-chevron-left"></i>
+  </button>
+  <button class="arrow-next" title="Next">
+    <i class="bi bi-chevron-right"></i>
+  </button>
+</div>
+
+<section id="two-pic-section">
+  <div class="container">
+    <div class="row">
+      <div id="about" class="col-lg-6 vmc lgdiv1 pr-5 pl-0">
+        <h1 class="rgb-low">Provincial District Intelligence Network</h1>
+        <p>
+          A centralized intelligence platform enabling provincial leadership to
+          oversee all districts, evaluate performance trends, monitor complaint
+          resolution, and ensure transparent governance across every
+          administrative region.
+        </p>
+      </div>
+      <div class="col-lg-6 vmimg lgdiv2">
+        <img
+          src="{% static 'assets/img/1.webp' %}"
+          alt="Officers looking at a laptop"
+          class="img-fluid w-100 h-100 mvimg"
+        />
+      </div>
+      <div class="col-lg-6 vmimg lgdiv3">
+        <img
+          src="{% static 'assets/img/2.webp' %}"
+          alt="Department staff reviewing a report"
+          class="img-fluid w-100 h-100 mvimg"
+        />
+      </div>
+      <div id="departments" class="col-lg-6 vmc lgdiv4 pl-5 pr-0">
+        <h1 class="rgb-high">District Department Oversight Center</h1>
+        <p>
+          A dedicated monitoring hub that tracks departmental operations,
+          reviews service efficiency, manages complaint workflows, and provides
+          real-time insights to strengthen district-level accountability.
+        </p>
+      </div>
+      <div id="monitoring" class="col-lg-6 vmc lgdiv5 pr-5 pl-0">
+        <h1 class="rgb-low">Environmental Risk Monitoring System</h1>
+        <p>
+          A smart analytical dashboard that measures air quality, assesses water
+          safety, evaluates energy usage, tracks pollution levels, and detects
+          emerging disaster risks for proactive environmental protection.
+        </p>
+      </div>
+      <div class="col-lg-6 vmimg lgdiv6">
+        <img
+          src="{% static 'assets/img/3.jpg' %}"
+          alt="Team planning around a table"
+          class="img-fluid w-100 h-100 mvimg"
+        />
+      </div>
+      <div class="col-lg-6 vmimg lgdiv7">
+        <img
+          src="{% static 'assets/img/4.jpg' %}"
+          alt="Team members joining hands"
+          class="img-fluid w-100 h-100 mvimg"
+        />
+      </div>
+      <div id="insights" class="col-lg-6 vmc lgdiv8 pl-5 pr-0">
+        <h1 class="rgb-high">Unified Governance Insights Portal</h1>
+        <p>
+          A fully integrated solution offering complete visibility into
+          complaints, district performance, departmental activities, and
+          environmental indicators to support data-driven governance and public
+          welfare.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="help">
+  <div class="container">
+    <h1>How can we help you?</h1>
+    <p>
+      Are you ready to push boundaries and explore new frontiers of innovation?
+    </p>
+    <a href="{% url 'complains:signup_user' %}" id="help-btn">Let's Work Together</a>
+  </div>
+</section>
+{% endblock %}
