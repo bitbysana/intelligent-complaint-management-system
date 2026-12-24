@@ -1,0 +1,48 @@
+{% extends "complains/layouts/app.html" %}
+
+<!-- prettier-ignore -->
+{% block title %}Post details{% endblock %}
+
+<!-- prettier-ignore -->
+{% block breadcrumbs %}
+{% if user.is_staff %}
+{% url "complains:dashboard_admin" as root_url %}
+{% include "complains/components/crumb.html" with label="Dashboard" url=root_url %}
+{% else %}
+{% url "complains:dashboard" as dashboard_url %}
+{% include "complains/components/crumb.html" with label="Dashboard" url=dashboard_url %}
+{% url "complains:posts_list" as root_url %}
+{% include "complains/components/crumb.html" with label="My posts" url=root_url %}
+{% endif %}
+{% include "complains/components/crumb.html" with label=complain.post_id %}
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block heading %}{{ complain.complain_title }}{% endblock %}
+
+<!-- prettier-ignore -->
+{% block content %}
+
+<div class="grid grid-cols-12 gap-6">
+  <div class="col-span-full xl:col-span-8 space-y-6">
+    <!-- prettier-ignore -->
+    {% include "complains/components/complain_body.html" %}
+  </div>
+
+  <aside class="col-span-full xl:col-span-4 bg-white dark:bg-gray-800 shadow-sm rounded-xl self-start">
+    <header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+      <h2 class="font-semibold text-gray-800 dark:text-gray-100">Details</h2>
+    </header>
+
+    <dl class="px-5 py-2 text-sm">
+      {% include "complains/components/detail_item.html" with label="ID" value=complain.post_id %}
+      {% include "complains/components/detail_item.html" with label="From" value=complain.author.email %}
+      {% include "complains/components/location_items.html" with place=complain %}
+      {% include "complains/components/detail_item.html" with label="Address" value=complain.address %}
+      {% include "complains/components/detail_item.html" with label="Published" value=complain.created_at|date:"M j, Y" %}
+    </dl>
+  </aside>
+</div>
+
+<!-- prettier-ignore -->
+{% endblock %}

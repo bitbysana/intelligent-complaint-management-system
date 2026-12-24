@@ -1,0 +1,55 @@
+{% extends "complains/layouts/app.html" %}
+
+<!-- prettier-ignore -->
+{% block title %}Dashboard{% endblock %}
+
+<!-- prettier-ignore -->
+{% block breadcrumbs %}
+{% include "complains/components/crumb.html" with label="Dashboard" %}
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block heading %}Dashboard{% endblock %}
+
+<!-- prettier-ignore -->
+{% block actions %}
+{% url "complains:create_post" as create_post_action %}
+{% include "complains/components/button.html" with label="New Post" url=create_post_action variant="secondary" %}
+{% url "complains:create_complain_step1" as create_complain_step1_action %}
+{% include "complains/components/button.html" with label="New Complaint" url=create_complain_step1_action %}
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block content %}
+
+<!-- prettier-ignore -->
+{% include "complains/components/analytics.html" %}
+
+<div class="bg-white dark:bg-gray-800 shadow-sm rounded-xl relative mt-6">
+  <header class="px-5 py-4 flex items-center justify-between">
+    <h2 class="font-semibold text-gray-800 dark:text-gray-100">
+      Recent complaints
+    </h2>
+    <a
+      class="text-sm font-medium text-violet-500 hover:text-violet-600 dark:hover:text-violet-400"
+      href="{% url 'complains:my_complains' %}"
+      >View All -&gt;</a
+    >
+  </header>
+
+  <!-- prettier-ignore -->
+  {% if complains %}
+  {% include "complains/components/complain_table.html" with detail_url="complains:user_complain_detail" show_actions=True %}
+  {% else %}
+  {% url "complains:create_complain_step1" as empty_url %}
+  {% include "complains/components/empty.html" with title="No complaints yet" text="Your complaints will appear here once you submit one." url=empty_url label="New Complaint" %}
+  {% endif %}
+</div>
+
+<!-- prettier-ignore -->
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block scripts %}
+{% include "complains/components/chart_scripts.html" %}
+{% endblock %}

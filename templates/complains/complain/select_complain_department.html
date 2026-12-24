@@ -1,0 +1,76 @@
+{% extends "complains/layouts/app.html" %}
+
+<!-- prettier-ignore -->
+{% block title %}Choose a department{% endblock %}
+
+<!-- prettier-ignore -->
+{% block breadcrumbs %}
+{% url "complains:dashboard_user" as dashboard_url %}
+{% include "complains/components/crumb.html" with label="Dashboard" url=dashboard_url %}
+{% url "complains:my_complains" as my_complains_url %}
+{% include "complains/components/crumb.html" with label="My complaints" url=my_complains_url %}
+{% include "complains/components/crumb.html" with label="Choose a department" %}
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block heading %}Choose a department{% endblock %}
+
+<!-- prettier-ignore -->
+{% block content %}
+
+<div class="max-w-3xl bg-white dark:bg-gray-800 shadow-sm rounded-xl">
+  <header class="px-5 py-4">
+    <h2 class="font-semibold text-gray-800 dark:text-gray-100">
+      Step 2 of 2: departments in {{ complain.get_district_display }}, {{ complain.get_province_display }}
+    </h2>
+    <p class="text-sm mt-1">{{ complain.complain_title }}</p>
+  </header>
+
+  {% if departments %}
+  <form class="border-t border-gray-100 dark:border-gray-700/60" method="post">
+    {% csrf_token %}
+
+    <div class="p-5 grid gap-4 sm:grid-cols-2">
+      {% for department in departments %}
+      <label class="relative block cursor-pointer">
+        <input
+          class="peer sr-only"
+          type="radio"
+          name="department_id"
+          value="{{ department.id }}"
+          required
+        />
+        <span
+          class="block h-full rounded-lg border border-gray-200 bg-white px-4 py-4 shadow-sm transition hover:border-gray-300 dark:border-gray-700/60 dark:bg-gray-800 dark:hover:border-gray-600"
+        >
+          <span class="block font-semibold text-gray-800 dark:text-gray-100">
+            {{ department.get_department_name_display }}
+          </span>
+          <span class="block text-sm">{{ department.get_department_type_display }}</span>
+        </span>
+        <span
+          class="pointer-events-none absolute inset-0 rounded-lg border-2 border-transparent peer-checked:border-violet-400 dark:peer-checked:border-violet-500 peer-focus-visible:border-violet-400"
+          aria-hidden="true"
+        ></span>
+      </label>
+      {% endfor %}
+    </div>
+
+    {% if form.errors %}
+    <p class="px-5 pb-4 text-xs text-red-500" role="alert">
+      {{ form.department_id.errors|join:" " }}
+    </p>
+    {% endif %}
+
+    <div class="flex justify-end px-5 py-4 border-t border-gray-100 dark:border-gray-700/60">
+      {% include "complains/components/button.html" with label="Submit Complaint" %}
+    </div>
+  </form>
+  {% else %}
+  {% url "complains:my_complains" as empty_url %}
+  {% include "complains/components/empty.html" with title="No departments available in this district" text="Your complaint is saved. You can choose a department later from your complaints." url=empty_url label="Back to My Complaints" %}
+  {% endif %}
+</div>
+
+<!-- prettier-ignore -->
+{% endblock %}

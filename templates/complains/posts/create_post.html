@@ -1,0 +1,48 @@
+{% extends "complains/layouts/app.html" %}
+
+<!-- prettier-ignore -->
+{% block title %}New post{% endblock %}
+
+<!-- prettier-ignore -->
+{% block breadcrumbs %}
+{% url "complains:dashboard_user" as dashboard_url %}
+{% include "complains/components/crumb.html" with label="Dashboard" url=dashboard_url %}
+{% url "complains:posts_list" as posts_list_url %}
+{% include "complains/components/crumb.html" with label="My posts" url=posts_list_url %}
+{% include "complains/components/crumb.html" with label="New post" %}
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block heading %}New post{% endblock %}
+
+<!-- prettier-ignore -->
+{% block content %}
+
+<div class="max-w-3xl bg-white dark:bg-gray-800 shadow-sm rounded-xl">
+  <header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+    <h2 class="font-semibold text-gray-800 dark:text-gray-100">Post details</h2>
+  </header>
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <div class="p-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+      {% for field in form %}
+      {% if field.name == "complain_title" or field.name == "address" or field.name == "complain_description" or field.name == "complain_image" %}
+      {% include "complains/components/field.html" with wrapper_class="sm:col-span-2" %}
+      {% else %}
+      {% include "complains/components/field.html" %}
+      {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="flex justify-end gap-2 px-5 py-4 border-t border-gray-100 dark:border-gray-700/60">
+      {% url "complains:posts_list" as cancel_url %}
+      {% include "complains/components/button.html" with label="Cancel" url=cancel_url variant="secondary" %}
+      {% include "complains/components/button.html" with label="Publish Post" url="" %}
+    </div>
+  </form>
+</div>
+
+<!-- prettier-ignore -->
+{% endblock %}

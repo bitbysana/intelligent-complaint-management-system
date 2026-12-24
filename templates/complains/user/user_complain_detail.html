@@ -1,0 +1,60 @@
+{% extends "complains/layouts/app.html" %}
+
+<!-- prettier-ignore -->
+{% block title %}Complaint details{% endblock %}
+
+<!-- prettier-ignore -->
+{% block breadcrumbs %}
+{% url "complains:dashboard_user" as dashboard_url %}
+{% include "complains/components/crumb.html" with label="Dashboard" url=dashboard_url %}
+{% url "complains:my_complains" as my_complains_url %}
+{% include "complains/components/crumb.html" with label="My complaints" url=my_complains_url %}
+{% include "complains/components/crumb.html" with label=complain.complain_id %}
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block heading %}{{ complain.complain_title }}{% endblock %}
+
+<!-- prettier-ignore -->
+{% block content %}
+
+<div class="grid grid-cols-12 gap-6">
+  <div class="col-span-full xl:col-span-8 space-y-6">
+    <!-- prettier-ignore -->
+    {% include "complains/components/complain_body.html" %}
+
+    <!-- prettier-ignore -->
+    {% if complain.status == "responded" or complain.status == "solved" %}
+    {% include "complains/components/response_card.html" with can_agree=True %}
+    {% else %}
+    <div class="bg-white dark:bg-gray-800 shadow-sm rounded-xl px-5 py-4">
+      {% if complain.status == "awaiting" %}
+      <p class="text-sm mb-4">This complaint has not been sent to a department yet.</p>
+      {% url "complains:select_complain_department" complain.complain_id as department_url %}
+      {% include "complains/components/button.html" with label="Choose Department" url=department_url %}
+      {% else %}
+      <p class="text-sm">No response from the department yet.</p>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+
+  <aside class="col-span-full xl:col-span-4 bg-white dark:bg-gray-800 shadow-sm rounded-xl self-start">
+    <header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+      <h2 class="font-semibold text-gray-800 dark:text-gray-100">Details</h2>
+    </header>
+
+    <dl class="px-5 py-2 text-sm">
+      {% include "complains/components/detail_item.html" with label="ID" value=complain.complain_id %}
+      {% include "complains/components/detail_item.html" with label="Department" value=complain.relevant_department.get_department_name_display|default:"Not chosen" %}
+      {% include "complains/components/detail_item.html" with label="Type" value=complain.get_complain_type_display %}
+      {% include "complains/components/detail_item.html" with label="Priority" value=complain.get_priority_display %}
+      {% include "complains/components/location_items.html" with place=complain %}
+      {% include "complains/components/detail_item.html" with label="Address" value=complain.address %}
+      {% include "complains/components/detail_item.html" with label="Submitted" value=complain.created_at|date:"M j, Y" %}
+    </dl>
+  </aside>
+</div>
+
+<!-- prettier-ignore -->
+{% endblock %}

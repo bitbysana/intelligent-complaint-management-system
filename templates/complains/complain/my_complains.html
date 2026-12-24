@@ -1,0 +1,50 @@
+{% extends "complains/layouts/app.html" %}
+
+<!-- prettier-ignore -->
+{% block title %}My complaints{% endblock %}
+
+<!-- prettier-ignore -->
+{% block breadcrumbs %}
+{% url "complains:dashboard_user" as dashboard_url %}
+{% include "complains/components/crumb.html" with label="Dashboard" url=dashboard_url %}
+{% include "complains/components/crumb.html" with label="My complaints" %}
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block heading %}My complaints{% endblock %}
+
+<!-- prettier-ignore -->
+{% block actions %}
+{% url "complains:create_complain_step1" as create_complain_step1_action %}
+{% include "complains/components/button.html" with label="New Complaint" url=create_complain_step1_action %}
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block content %}
+
+<!-- prettier-ignore -->
+{% include "complains/components/list_toolbar.html" with placeholder="Search by title or ID…" %}
+
+<div class="bg-white dark:bg-gray-800 shadow-sm rounded-xl relative ">
+  <header class="px-5 py-4 flex items-center justify-between">
+    <h2 class="font-semibold text-gray-800 dark:text-gray-100">
+      Complaints <span class="text-gray-400 dark:text-gray-500 font-medium">{{ complains.paginator.count }}</span>
+    </h2>
+  </header>
+
+  <!-- prettier-ignore -->
+  {% if complains %}
+  {% include "complains/components/complain_table.html" with detail_url="complains:user_complain_detail" show_actions=True %}
+  {% elif query or status %}
+  {% include "complains/components/empty.html" with title="Nothing matches your filters" text="Try another search or status." url=request.path label="Clear Filters" %}
+  {% else %}
+  {% url "complains:create_complain_step1" as empty_url %}
+  {% include "complains/components/empty.html" with title="No complaints yet" text="Submit your first complaint to get started." url=empty_url label="New Complaint" %}
+  {% endif %}
+</div>
+
+<!-- prettier-ignore -->
+{% include "complains/components/pagination.html" %}
+
+<!-- prettier-ignore -->
+{% endblock %}
