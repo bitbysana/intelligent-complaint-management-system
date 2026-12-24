@@ -1,0 +1,153 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+@import "tailwindcss" source(none);
+@source "../../apps/complains/forms";
+@source "../../templates/complains";
+
+@plugin "@tailwindcss/forms" {
+  strategy: base;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant sidebar-expanded (&:where(.sidebar-expanded, .sidebar-expanded *));
+
+@theme {
+  --breakpoint-xs: 30rem;
+  --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --text-xs--line-height: 1.125rem;
+  --text-sm--line-height: 1.375rem;
+  --text-xl--letter-spacing: -0.012em;
+  --text-2xl--letter-spacing: -0.015em;
+  --text-3xl--letter-spacing: -0.018em;
+
+  --color-violet-400: #9a8bfa;
+  --color-violet-500: #7f6df2;
+  --color-violet-600: #6d59e0;
+
+  --color-sky-500: #5ab4f5;
+  --color-sky-700: #1f7fc0;
+
+  --color-red-500: #f25555;
+  --color-red-700: #cf3434;
+
+  --color-green-400: #55cf85;
+  --color-green-500: #36bf6b;
+  --color-green-700: #1d8a48;
+
+  --color-yellow-500: #e9b32e;
+  --color-yellow-700: #a67a14;
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.25rem;
+  transition:
+    color 150ms,
+    border-color 150ms,
+    background-color 150ms;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-gray-200);
+  }
+
+  [x-cloak=""] {
+    display: none;
+  }
+
+  @media (width <= 64rem) {
+    [x-cloak="lg"] {
+      display: none;
+    }
+  }
+}
+
+@layer components {
+  .form-file,
+  .form-input,
+  .form-select,
+  .form-textarea {
+    --field: var(--color-white);
+    --field-text: var(--color-gray-800);
+    --field-border: var(--color-gray-200);
+    --field-border-active: var(--color-gray-300);
+
+    border: 1px solid var(--field-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--field);
+    box-shadow: var(--shadow-xs);
+    color: var(--field-text);
+    font-size: var(--text-sm);
+    line-height: 1.25rem;
+
+    &:is(.dark *) {
+      --field: rgb(17 24 39 / 0.3);
+      --field-text: var(--color-gray-100);
+      --field-border: rgb(55 65 81 / 0.6);
+      --field-border-active: var(--color-gray-600);
+    }
+
+    &:hover,
+    &:focus {
+      border-color: var(--field-border-active);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-violet-500);
+      outline-offset: 1px;
+      box-shadow: none;
+    }
+
+    &::placeholder {
+      color: var(--color-gray-400);
+    }
+
+    &.is-invalid {
+      border-color: var(--color-red-500);
+    }
+  }
+
+  .form-input,
+  .form-select,
+  .form-textarea {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .form-select {
+    padding-right: 2.5rem;
+  }
+
+  .form-file {
+    cursor: pointer;
+
+    &::file-selector-button {
+      margin-right: 0.75rem;
+      padding: 0.5rem 0.75rem;
+      border: 0;
+      background-color: var(--color-gray-50);
+      color: inherit;
+      font-weight: 500;
+    }
+
+    &:is(.dark *)::file-selector-button {
+      background-color: rgb(55 65 81 / 0.5);
+    }
+  }
+}
